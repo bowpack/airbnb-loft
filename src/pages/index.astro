@@ -100,6 +100,7 @@ const essentials = [
       </a>
       <div class="topbar__links">
         <a href="#neighborhood">Neighborhood</a>
+        <a href="#location">Map</a>
         <a href="#gallery">The space</a>
         <a href="#stay">Details</a>
         <a class="topbar__cta" href="#book">Check dates</a>
@@ -197,6 +198,38 @@ const essentials = [
               </article>
             ))
           }
+        </div>
+
+        <div class="location-block" id="location" aria-labelledby="location-heading">
+          <div class="location-block__header">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow__dot" aria-hidden="true"></span>
+                Where you’ll be
+              </p>
+              <h3 class="location-block__title" id="location-heading">Ballard, Seattle</h3>
+            </div>
+            <p class="location-block__note">
+              The circle shows the approximate area — the exact address is shared after booking.
+            </p>
+          </div>
+
+          <div class="loft-map__shell">
+            <div
+              class="loft-map"
+              data-location-map
+              role="region"
+              aria-label="Map showing the approximate area of The Loft in Ballard"
+            ></div>
+          </div>
+
+          <div class="location-block__meta">
+            <span class="location-block__legend">
+              <span class="location-block__swatch" aria-hidden="true"></span>
+              Approximate area · Ballard, Seattle
+            </span>
+            <span class="location-block__touch-hint">Use two fingers to pan the map</span>
+          </div>
         </div>
       </div>
     </section>
@@ -467,7 +500,11 @@ const essentials = [
 
 <script>
   import { initBooking } from "../scripts/booking";
+  import { initLocationMap } from "../scripts/map";
 
   const root = document.querySelector<HTMLElement>("[data-booking]");
   if (root) initBooking(root);
+
+  const mapEl = document.querySelector<HTMLElement>("[data-location-map]");
+  if (mapEl) initLocationMap(mapEl);
 </script>

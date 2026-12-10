@@ -20,3 +20,4 @@ node_modules/
 
 # local preview screenshots
 shots/
+.loft-true-location

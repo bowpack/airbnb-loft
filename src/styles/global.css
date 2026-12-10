@@ -531,6 +531,154 @@ a:hover {
   line-height: 1.6;
 }
 
+/* —— Approximate location map —— */
+.location-block {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--oat);
+  scroll-margin-top: 1.5rem;
+}
+
+.location-block__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.35rem;
+}
+
+.location-block__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "SOFT" 45, "opsz" 72;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.location-block__note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  max-width: 44ch;
+}
+
+@media (min-width: 768px) {
+  .location-block__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .location-block__note {
+    text-align: right;
+  }
+}
+
+.loft-map__shell {
+  background: var(--card);
+  border: 1px solid var(--oat);
+  border-radius: var(--radius-lg);
+  padding: 0.5rem;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.loft-map {
+  width: 100%;
+  height: 320px;
+  border-radius: calc(var(--radius-lg) - 0.35rem);
+  overflow: hidden;
+  background: var(--linen);
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .loft-map {
+    height: 420px;
+  }
+}
+
+/* Warm, slightly muted Nordic tile treatment while keeping fjord-blue circle crisp */
+.loft-map .leaflet-tile-pane {
+  filter: sepia(0.18) saturate(0.74) contrast(0.96) brightness(1.02);
+}
+
+.loft-map .leaflet-control-zoom {
+  border: 1px solid var(--oat-strong) !important;
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(31, 38, 42, 0.1) !important;
+}
+
+.loft-map .leaflet-bar a {
+  background-color: var(--card);
+  color: var(--ink);
+  border-bottom-color: var(--oat);
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  font-family: var(--font-body);
+}
+
+.loft-map .leaflet-bar a:hover {
+  background-color: var(--linen);
+  color: var(--fjord);
+}
+
+.loft-map .leaflet-control-attribution {
+  background: rgba(250, 246, 240, 0.88);
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+}
+
+.loft-map .leaflet-control-attribution a {
+  color: var(--fjord);
+}
+
+.location-block__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.8rem;
+  padding-inline: 0.25rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.location-block__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.location-block__swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 999px;
+  background: rgba(46, 75, 94, 0.18);
+  border: 2px solid var(--fjord);
+  flex-shrink: 0;
+}
+
+.location-block__touch-hint {
+  display: none;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .location-block__touch-hint {
+    display: inline;
+  }
+}
+
 /* —— Subtle Scandinavian dividers —— */
 .divider-wrap {
   display: flex;
