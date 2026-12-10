@@ -158,7 +158,7 @@ export function initBooking(root: HTMLElement) {
       if (!state.calendarsConnected) {
         setStatus(
           "offline",
-          "Calendars not connected — date blocking is off until Airbnb/VRBO iCal URLs are set. You can still pick dates and pay via Venmo.",
+          "Live calendar sync is temporarily unavailable — you can still pick dates and request a stay.",
         );
       } else if (state.warnings.length) {
         const parts = [
@@ -166,10 +166,10 @@ export function initBooking(root: HTMLElement) {
           state.connected.vrbo ? "VRBO" : null,
         ]
           .filter(Boolean)
-          .join(" + ");
+          .join(" & ");
         setStatus(
           "error",
-          `Connected (${parts}) with warnings: ${state.warnings.join("; ")}. Busy dates shown may be incomplete.`,
+          `Synced with ${parts}, though availability may be momentarily incomplete.`,
         );
       } else {
         const parts = [
@@ -177,15 +177,14 @@ export function initBooking(root: HTMLElement) {
           state.connected.vrbo ? "VRBO" : null,
         ]
           .filter(Boolean)
-          .join(" + ");
-        const pending = !state.connected.vrbo
-          ? " VRBO feed not connected yet — only Airbnb busy nights are blocked."
-          : !state.connected.airbnb
-            ? " Airbnb feed not connected — only VRBO busy nights are blocked."
-            : " Busy nights from Airbnb + VRBO are blocked.";
+          .join(" & ");
+        const detail =
+          state.connected.airbnb && state.connected.vrbo
+            ? "Booked nights are automatically blocked."
+            : `Busy nights from ${parts} are automatically blocked.`;
         setStatus(
           "ok",
-          `Synced with ${parts}.${pending} Site bookings also block dates and export to /api/calendar.ics.`,
+          `Live availability synced with ${parts}. ${detail}`,
         );
       }
     } catch {
@@ -236,7 +235,7 @@ export function initBooking(root: HTMLElement) {
       }
 
       if (confirmSummary) {
-        confirmSummary.textContent = `Requested ${checkIn} → ${checkOut} · ${nights} night${nights === 1 ? "" : "s"} · $${amount} via Venmo${state.venmo.username ? ` (@${state.venmo.username})` : ""}. Dates are now on the site calendar export for Airbnb/VRBO. We’ll confirm once payment lands.`;
+        confirmSummary.textContent = `Requested ${checkIn} → ${checkOut} · ${nights} night${nights === 1 ? "" : "s"} · $${amount} via Venmo${state.venmo.username ? ` (@${state.venmo.username})` : ""}. We’ve noted these dates on our calendar and will confirm once payment arrives.`;
       }
       confirmDone?.classList.add("is-visible");
       await loadAvailability();

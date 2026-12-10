@@ -5,8 +5,8 @@ interface Props {
 }
 
 const {
-  title = "The Loft — Ballard vacation rental",
-  description = "Two-level Ballard loft in Seattle. Pick dates synced from Airbnb & VRBO, pay with Venmo.",
+  title = "The Loft — Cozy two-level stay in Ballard, Seattle",
+  description = "A warm, two-level Ballard stay with a private entrance, full kitchen, and quiet rooms upstairs — a short walk to shops, parks, and the bus.",
 } = Astro.props;
 ---
 
@@ -17,11 +17,12 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#FAF6F0" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
