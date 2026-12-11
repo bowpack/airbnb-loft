@@ -31,7 +31,7 @@ npm run preview               # astro build && wrangler dev
 | `VRBO_ICAL_URL` | **Set** for this listing | VRBO calendar export (ICS) |
 | `VENMO_USERNAME` | **Set** → `mattbowers` | Venmo handle without `@` |
 | `VENMO_PAYMENT_LINK` | **Set** → `https://venmo.com/mattbowers` | Full Venmo link |
-| `NIGHTLY_RATE` | Optional | USD per night (default `185`) |
+| `NIGHTLY_RATE` | Optional | USD per night (default `99`) |
 | `HOST_EMAIL` | Optional | Reserved for host contact copy |
 
 ### Defaults in-repo
@@ -161,6 +161,6 @@ If custom domains don’t attach on first deploy: Worker → **Settings → Doma
 ## Still needed from owners
 
 - Deploy the Worker (binds **ballard.place**), then paste `https://ballard.place/api/calendar.ics` into Airbnb + VRBO **import**
-- Confirm **nightly rate** if not `$185`
+- Confirm **nightly rate** if not `$99`
 - Optional **host email** for confirmation copy
 - Optional: move iCal URLs to Cloudflare **secrets** if you rotate export tokens

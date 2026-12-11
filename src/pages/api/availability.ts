@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ locals }) => {
 
   const airbnbUrl = readEnv(runtime, "AIRBNB_ICAL_URL");
   const vrboUrl = readEnv(runtime, "VRBO_ICAL_URL");
-  const nightlyRate = Number(readEnv(runtime, "NIGHTLY_RATE") || "185") || 185;
+  const nightlyRate = Number(readEnv(runtime, "NIGHTLY_RATE") || "99") || 99;
 
   const venmoUsername = readEnv(runtime, "VENMO_USERNAME");
   const venmoPaymentLink = readEnv(runtime, "VENMO_PAYMENT_LINK");

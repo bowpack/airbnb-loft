@@ -942,8 +942,14 @@ a:hover {
   background: var(--card);
   border: 1px solid var(--oat);
   border-radius: var(--radius-lg);
-  padding: 1.35rem 1.25rem 1.45rem;
+  padding: 1.25rem 0.9rem 1.35rem;
   box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 480px) {
+  .avail-card {
+    padding: 1.35rem 1.25rem 1.45rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -1159,13 +1165,23 @@ a:hover {
 
 .cal-grid {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.28rem;
 }
 
 .cal-row {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.35rem;
+  gap: 0.25rem;
+}
+
+@media (min-width: 520px) {
+  .cal-grid {
+    gap: 0.35rem;
+  }
+
+  .cal-row {
+    gap: 0.35rem;
+  }
 }
 
 .cal-row--head {
@@ -1182,34 +1198,58 @@ a:hover {
   padding: 0.25rem 0;
 }
 
+.cal-cell {
+  display: flex;
+}
+
+.cal-cell--empty {
+  visibility: hidden;
+}
+
 .cal-day {
+  appearance: none;
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1 / 0.92;
-  min-height: 2.45rem;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0;
   border-radius: var(--radius-sm);
+  font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   user-select: none;
+  cursor: pointer;
+  transition:
+    background-color 0.16s var(--ease),
+    border-color 0.16s var(--ease),
+    color 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
 }
 
 @media (min-width: 768px) {
   .cal-day {
-    min-height: 2.65rem;
+    aspect-ratio: 1 / 0.88;
+    min-height: 2.7rem;
     font-size: 0.94rem;
   }
 }
 
-.cal-day--empty {
-  visibility: hidden;
+.cal-day:disabled {
+  cursor: default;
 }
 
 .cal-day--available {
   background: var(--cream);
   border: 1px solid #e9dfd1;
   color: var(--ink);
+}
+
+.cal-day--available:hover:not(:disabled) {
+  background: var(--fjord-soft);
+  border-color: var(--fjord);
+  color: var(--fjord);
 }
 
 .cal-day--booked {
@@ -1222,6 +1262,12 @@ a:hover {
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
   text-decoration-color: rgba(164, 66, 48, 0.72);
+}
+
+.cal-day--checkout-only:hover:not(:disabled) {
+  background: var(--fjord-soft);
+  border-color: var(--fjord);
+  color: var(--fjord);
 }
 
 .cal-day--past {
@@ -1257,6 +1303,169 @@ a:hover {
 
 .cal-day--today.cal-day--available {
   color: var(--fjord);
+}
+
+/* Selected range styling */
+.cal-day--preview {
+  background: rgba(229, 237, 242, 0.72);
+  border-color: rgba(46, 75, 94, 0.32);
+  color: var(--fjord);
+}
+
+.cal-day--in-range {
+  background: var(--fjord-soft);
+  border-color: rgba(46, 75, 94, 0.32);
+  color: var(--fjord);
+  font-weight: 600;
+}
+
+.cal-day--start,
+.cal-day--end {
+  background: var(--fjord);
+  border-color: var(--fjord);
+  color: var(--cream);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(46, 75, 94, 0.24);
+}
+
+.cal-day--start:hover:not(:disabled),
+.cal-day--end:hover:not(:disabled) {
+  background: var(--fjord-hover);
+  border-color: var(--fjord-hover);
+  color: var(--cream);
+}
+
+.cal-day--end.cal-day--booked .cal-day__num {
+  text-decoration: none;
+}
+
+.cal-day--today.cal-day--start::after,
+.cal-day--today.cal-day--end::after {
+  background: var(--cream);
+}
+
+/* —— Cost tally & selection prompt —— */
+.cal-tally {
+  margin-top: 1.35rem;
+  padding: 1.05rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--cream);
+  border: 1px solid var(--oat);
+  border-left: 3px solid var(--fjord);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cal-tally[hidden] {
+  display: none;
+}
+
+.cal-tally[data-tally-state="error"] {
+  background: var(--bryggen-soft);
+  border-color: rgba(164, 66, 48, 0.28);
+  border-left-color: var(--bryggen);
+}
+
+@media (min-width: 600px) {
+  .cal-tally {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.15rem 1.4rem;
+  }
+}
+
+.cal-tally__info {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.cal-tally__range {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.cal-tally__math {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-tally__total {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.22rem;
+  color: var(--fjord);
+}
+
+.cal-tally__note {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.cal-tally__note a {
+  font-weight: 600;
+  color: var(--fjord);
+}
+
+.cal-tally__prompt {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.cal-tally__error {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #7c2b1d;
+}
+
+.cal-clear-btn {
+  appearance: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--oat-strong);
+  background: var(--card);
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+@media (min-width: 600px) {
+  .cal-clear-btn {
+    align-self: center;
+  }
+}
+
+.cal-clear-btn:hover {
+  background: var(--linen);
+  border-color: var(--fjord);
+  color: var(--fjord);
+}
+
+.cal-swatch--selected {
+  background: var(--fjord);
+  border: 1px solid var(--fjord);
 }
 
 .cal-footer {
@@ -1578,12 +1787,23 @@ a:hover {
   color: var(--ink-muted);
 }
 
+.site-footer__brand-col {
+  display: grid;
+  gap: 0.25rem;
+}
+
 .site-footer__brand {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   font-weight: 500;
   color: var(--ink);
+}
+
+.site-footer__license {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
 }
 
 .site-footer__links {

@@ -30,7 +30,7 @@
   // if you rotate calendar tokens.
   "vars": {
     "SITE_URL": "https://ballard.place",
-    "NIGHTLY_RATE": "185",
+    "NIGHTLY_RATE": "99",
     "VENMO_USERNAME": "mattbowers",
     "VENMO_PAYMENT_LINK": "https://venmo.com/mattbowers",
     "AIRBNB_ICAL_URL": "https://www.airbnb.com/calendar/ical/1703090109214600082.ics?t=c709945b79284ed593daea02e0eb1b16",

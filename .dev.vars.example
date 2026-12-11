@@ -5,5 +5,5 @@ AIRBNB_ICAL_URL=https://www.airbnb.com/calendar/ical/1703090109214600082.ics?t=c
 VRBO_ICAL_URL=https://www.vrbo.com/icalendar/27acb58d007d4c65a55fa08b70748946.ics?nonTentative
 VENMO_USERNAME=mattbowers
 VENMO_PAYMENT_LINK=https://venmo.com/mattbowers
-NIGHTLY_RATE=185
+NIGHTLY_RATE=99
 HOST_EMAIL=
