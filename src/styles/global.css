@@ -1023,9 +1023,10 @@ a:hover {
 
 .avail-rate {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 0.3rem;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   border-radius: 999px;
   background: var(--cream);
   border: 1px solid var(--oat);
@@ -1052,6 +1053,17 @@ a:hover {
   font-size: 0.88rem;
   color: var(--ink-muted);
   font-weight: 500;
+}
+
+.avail-rate__sep {
+  color: var(--ink-soft);
+  margin-inline: 0.15rem;
+}
+
+.avail-rate__min {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  font-weight: 600;
 }
 
 .cal-controls {

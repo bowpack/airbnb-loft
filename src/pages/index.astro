@@ -90,6 +90,7 @@ const essentials = [
   { label: "Outdoors", value: "Outdoor space" },
   { label: "Timing", value: "Early check-in / late check-out" },
   { label: "Layout", value: "Two-level unit" },
+  { label: "Minimum stay", value: "3 nights" },
   { label: "STR license", value: licenseNumber },
 ];
 ---
@@ -387,9 +388,11 @@ const essentials = [
             <div class="calendar-status" data-calendar-status data-state="ok" role="status" aria-live="polite">
               Checking live availability…
             </div>
-            <div class="avail-rate" aria-label="Nightly rate">
+            <div class="avail-rate" aria-label="Nightly rate and minimum stay">
               <span class="avail-rate__price" data-rate>$99</span>
               <span class="avail-rate__unit">/ night</span>
+              <span class="avail-rate__sep" aria-hidden="true">·</span>
+              <span class="avail-rate__min">3-night minimum</span>
             </div>
           </div>
 
@@ -449,7 +452,7 @@ const essentials = [
           <div class="book-howto" id="contact">
             <h3 class="pay__heading">How to book your stay</h3>
             <ol class="steps">
-              <li>Tap open nights on the calendar above to see your stay total.</li>
+              <li>Tap open nights on the calendar above to see your stay total (3-night minimum).</li>
               <li>
                 Call or text Matt at <a href={phoneTel}>{phoneDisplay}</a> to confirm your
                 dates and arrival timing.

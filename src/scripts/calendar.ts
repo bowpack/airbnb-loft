@@ -9,6 +9,7 @@ type AvailabilityResponse = {
 };
 
 const DEFAULT_NIGHTLY_RATE = 99;
+const MIN_NIGHTS = 3;
 const MAX_MONTHS_AHEAD = 18;
 const PHONE_DISPLAY = "(425) 941-9563";
 const PHONE_TEL = "tel:+14259419563";
@@ -212,7 +213,15 @@ export function initAvailabilityCalendar(root: HTMLElement) {
       return;
     }
 
-    // Later than checkIn: validate every night in [checkIn, iso)
+    // Later than checkIn: enforce minimum stay first, then check booked overlap in [checkIn, iso)
+    const nights = nightsBetween(checkIn!, iso);
+    if (nights < MIN_NIGHTS) {
+      feedbackMessage = `Minimum stay is ${MIN_NIGHTS} nights — please choose a check-out at least ${MIN_NIGHTS} nights after check-in.`;
+      hoverDate = null;
+      render();
+      return;
+    }
+
     if (spanHasConflict(checkIn!, iso, busyRanges, today)) {
       feedbackMessage = "Those dates include booked nights. Please pick another range.";
       hoverDate = null;
@@ -233,6 +242,7 @@ export function initAvailabilityCalendar(root: HTMLElement) {
       !checkOut &&
       hoverDate &&
       hoverDate > checkIn &&
+      nightsBetween(checkIn, hoverDate) >= MIN_NIGHTS &&
       !spanHasConflict(checkIn, hoverDate, busyRanges, today)
         ? hoverDate
         : null;
@@ -319,7 +329,7 @@ export function initAvailabilityCalendar(root: HTMLElement) {
     promptEl.className = "cal-tally__prompt";
     promptEl.dataset.tallyPrompt = "";
     promptEl.textContent = checkIn
-      ? `Check-in: ${formatShortDate(checkIn)} — select a check-out date.`
+      ? `Check-in: ${formatShortDate(checkIn)} — select a check-out date (${MIN_NIGHTS}-night minimum).`
       : "Select a check-in date.";
     info.append(promptEl);
 
@@ -405,7 +415,10 @@ export function initAvailabilityCalendar(root: HTMLElement) {
         // and showing friendly conflict feedback if the span crosses booked nights).
         const isCheckoutCandidate = Boolean(selectingCheckOut && !isPast && iso > checkIn!);
         const isValidCheckoutOnly =
-          isCheckoutCandidate && isBooked && !spanHasConflict(checkIn!, iso, busyRanges, today);
+          isCheckoutCandidate &&
+          isBooked &&
+          nightsBetween(checkIn!, iso) >= MIN_NIGHTS &&
+          !spanHasConflict(checkIn!, iso, busyRanges, today);
         const isSelectable = !isPast && (!isBooked || isCheckoutCandidate);
 
         const btn = document.createElement("button");
