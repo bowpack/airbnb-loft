@@ -948,8 +948,8 @@ a:hover {
 
 @media (min-width: 860px) {
   .book__panel {
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 2.5rem;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 2.25rem;
     padding: 2.25rem;
     align-items: start;
   }
@@ -1167,23 +1167,100 @@ a:hover {
   place-items: center;
 }
 
-.pay__actions {
+.venmo-card {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem;
-}
-
-.pay__qr {
-  width: 8.75rem;
-  height: 8.75rem;
-  background: white;
-  padding: 0.45rem;
-  border-radius: var(--radius-sm);
+  gap: 1.15rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--cream);
   border: 1px solid var(--oat);
 }
 
-.pay__qr[hidden] {
+@media (min-width: 520px) {
+  .venmo-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.35rem;
+    padding: 1.1rem 1.25rem;
+  }
+}
+
+.venmo-card__qr-wrap {
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid var(--oat);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem;
+  box-shadow: 0 4px 12px rgba(31, 38, 42, 0.06);
+}
+
+.venmo-card__qr {
+  width: 184px;
+  height: 184px;
+  display: block;
+}
+
+.venmo-card__details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+@media (min-width: 520px) {
+  .venmo-card__details {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.venmo-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.venmo-card__handle {
+  margin: 0 0 0.65rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--fjord);
+}
+
+.venmo-card__btn {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.72rem 1.05rem;
+  font-size: 0.86rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (min-width: 520px) {
+  .venmo-card__btn {
+    width: auto;
+  }
+}
+
+.venmo-card__prefill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--fjord);
+}
+
+.venmo-card__prefill[hidden] {
   display: none;
 }
 
@@ -1191,7 +1268,7 @@ a:hover {
   font-size: 0.88rem;
   color: var(--ink-muted);
   margin: 0;
-  max-width: 38ch;
+  max-width: 44ch;
   line-height: 1.5;
 }
 
@@ -1219,12 +1296,66 @@ a:hover {
   display: block;
 }
 
-.pay-unavailable[hidden] {
-  display: none;
+/* —— Direct phone contact strip —— */
+.contact-strip {
+  margin-top: 1.35rem;
+  background: var(--card);
+  border: 1px solid var(--oat);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.45rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.pay-unavailable .hint {
-  margin-top: 0.55rem;
+@media (min-width: 768px) {
+  .contact-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 1.85rem;
+  }
+}
+
+.contact-strip__text {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.contact-strip__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  background: var(--fjord-soft);
+  color: var(--fjord);
+  flex-shrink: 0;
+}
+
+.contact-strip__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.contact-strip__sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.contact-strip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  flex-shrink: 0;
 }
 
 /* —— Footer —— */
@@ -1252,11 +1383,18 @@ a:hover {
   color: var(--ink);
 }
 
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
 .site-footer__link {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   color: var(--fjord);
   font-weight: 500;
 }

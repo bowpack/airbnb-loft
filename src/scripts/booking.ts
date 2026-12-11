@@ -13,6 +13,9 @@ type AvailabilityResponse = {
   warnings: string[];
 };
 
+const STATIC_VENMO_URL =
+  "https://venmo.com/code?user_id=1121055703826432143&created=1797023790";
+
 function nightsBetween(checkIn: string, checkOut: string): number {
   const a = new Date(`${checkIn}T12:00:00Z`);
   const b = new Date(`${checkOut}T12:00:00Z`);
@@ -56,10 +59,6 @@ function buildVenmoUrl(
   return null;
 }
 
-function qrUrl(data: string): string {
-  return `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(data)}`;
-}
-
 export function initBooking(root: HTMLElement) {
   const statusEl = root.querySelector<HTMLElement>("[data-calendar-status]");
   const checkInEl = root.querySelector<HTMLInputElement>("[name=checkin]");
@@ -69,9 +68,6 @@ export function initBooking(root: HTMLElement) {
   const totalEl = root.querySelector<HTMLElement>("[data-total]");
   const conflictEl = root.querySelector<HTMLElement>("[data-conflict]");
   const payLink = root.querySelector<HTMLAnchorElement>("[data-venmo-link]");
-  const payQr = root.querySelector<HTMLImageElement>("[data-venmo-qr]");
-  const payWrap = root.querySelector<HTMLElement>("[data-pay]");
-  const venmoMissing = root.querySelector<HTMLElement>("[data-venmo-missing]");
   const confirmBtn = root.querySelector<HTMLButtonElement>("[data-confirm]");
   const confirmDone = root.querySelector<HTMLElement>("[data-confirm-done]");
   const confirmSummary = root.querySelector<HTMLElement>("[data-confirm-summary]");
@@ -117,32 +113,19 @@ export function initBooking(root: HTMLElement) {
       : "The Loft stay";
     const venmoUrl = valid && !conflict ? buildVenmoUrl(state.venmo, amount, note) : null;
 
-    if (payWrap) payWrap.hidden = !state.venmo.configured;
-    if (venmoMissing) venmoMissing.hidden = state.venmo.configured;
-
     if (payLink) {
       if (venmoUrl) {
         payLink.href = venmoUrl;
-        payLink.removeAttribute("aria-disabled");
-        payLink.classList.remove("is-disabled");
+        payLink.textContent = `Open Venmo with $${amount} pre-filled ↗`;
+        payLink.hidden = false;
       } else {
-        payLink.href = "#";
-        payLink.setAttribute("aria-disabled", "true");
-      }
-    }
-
-    if (payQr) {
-      if (venmoUrl) {
-        payQr.src = qrUrl(venmoUrl);
-        payQr.alt = "Venmo payment QR code";
-        payQr.hidden = false;
-      } else {
-        payQr.hidden = true;
+        payLink.href = STATIC_VENMO_URL;
+        payLink.hidden = true;
       }
     }
 
     if (confirmBtn) {
-      confirmBtn.disabled = !(valid && !conflict && state.venmo.configured);
+      confirmBtn.disabled = !(valid && !conflict);
     }
 
     if (confirmDone) confirmDone.classList.remove("is-visible");
@@ -190,7 +173,7 @@ export function initBooking(root: HTMLElement) {
     } catch {
       setStatus(
         "error",
-        "Couldn’t load calendar sync. The picker still works — please double-check dates with the host.",
+        "Couldn’t load live availability right now. You can still pick dates — please double-check with Matt by call or text.",
       );
     }
     refreshSummary();
@@ -227,7 +210,9 @@ export function initBooking(root: HTMLElement) {
       if (!res.ok) {
         if (confirmSummary) {
           confirmSummary.textContent =
-            payload.error || "Couldn’t save this booking request. Try different dates or contact the host.";
+            res.status === 409
+              ? "Those dates overlap an existing stay. Please choose another range or call/text Matt."
+              : payload.error || "Couldn’t save this booking request. Try different dates or call/text Matt.";
         }
         confirmDone?.classList.add("is-visible");
         confirmBtn.disabled = false;
@@ -235,14 +220,14 @@ export function initBooking(root: HTMLElement) {
       }
 
       if (confirmSummary) {
-        confirmSummary.textContent = `Requested ${checkIn} → ${checkOut} · ${nights} night${nights === 1 ? "" : "s"} · $${amount} via Venmo${state.venmo.username ? ` (@${state.venmo.username})` : ""}. We’ve noted these dates on our calendar and will confirm once payment arrives.`;
+        confirmSummary.textContent = `Requested ${checkIn} → ${checkOut} · ${nights} night${nights === 1 ? "" : "s"} · $${amount} via Venmo (@${state.venmo.username || "mattbowers"}). We’ve noted these dates on our calendar and will confirm once payment arrives.`;
       }
       confirmDone?.classList.add("is-visible");
       await loadAvailability();
     } catch {
       if (confirmSummary) {
         confirmSummary.textContent =
-          "Network error while saving the booking. Your Venmo payment may still have gone through — message the host.";
+          "Connection error while saving your request. Your Venmo payment may still have gone through — please call or text Matt at (425) 941-9563.";
       }
       confirmDone?.classList.add("is-visible");
       confirmBtn.disabled = false;
