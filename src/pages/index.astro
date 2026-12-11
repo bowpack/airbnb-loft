@@ -107,7 +107,7 @@ const essentials = [
         <a href="#location">Map</a>
         <a href="#gallery">The space</a>
         <a href="#stay">Details</a>
-        <a class="topbar__cta" href="#book">Check dates</a>
+        <a class="topbar__cta" href="#book">Availability</a>
       </div>
     </div>
   </nav>
@@ -138,7 +138,7 @@ const essentials = [
               entrance, outdoor space, and shops, parks, and the bus a short walk away.
             </p>
             <div class="cta-row">
-              <a class="btn btn--primary" href="#book">Check dates</a>
+              <a class="btn btn--primary" href="#book">See availability</a>
               <a class="btn btn--secondary" href="#gallery">See the space</a>
               <a
                 class="hero__airbnb"
@@ -362,147 +362,157 @@ const essentials = [
       </svg>
     </div>
 
-    <section class="section section--linen book" id="book" data-booking aria-labelledby="book-heading">
+    <section class="section section--linen book" id="book" data-availability aria-labelledby="book-heading">
       <div class="container">
         <div class="section__intro">
           <p class="eyebrow">
             <span class="eyebrow__dot" aria-hidden="true"></span>
-            Book your stay
+            Availability &amp; booking
           </p>
           <h2 class="section__title" id="book-heading">
-            Choose your nights, pay simply with Venmo.
+            See open nights, then reach out to book.
           </h2>
           <p class="section__copy">
-            Dates stay synced with Airbnb and VRBO. Pick your check-in and check-out below,
-            complete payment in the Venmo app or site, then tap confirm so we know to hold
-            your dates.
+            Browse live availability synced with Airbnb and VRBO. When you spot dates that
+            work, call or text Matt to confirm your stay and pay simply with Venmo — or book
+            directly on Airbnb.
           </p>
         </div>
 
-        <div class="book__panel">
-          <div class="book__dates">
+        <div class="avail-card">
+          <div class="avail-bar">
             <div class="calendar-status" data-calendar-status data-state="ok" role="status" aria-live="polite">
-              Checking availability…
+              Checking live availability…
             </div>
-
-            <div class="field-row">
-              <label class="field">
-                <span>Check-in</span>
-                <input type="date" name="checkin" required />
-              </label>
-              <label class="field">
-                <span>Check-out</span>
-                <input type="date" name="checkout" required />
-              </label>
-            </div>
-
-            <p class="hint hint--conflict" data-conflict hidden role="alert">
-              Those dates overlap an existing stay on Airbnb or VRBO. Please choose another range.
-            </p>
-
-            <div class="summary">
-              <dl>
-                <div>
-                  <dt>Nights</dt>
-                  <dd data-nights>—</dd>
-                </div>
-                <div>
-                  <dt>Nightly rate</dt>
-                  <dd data-rate>$185</dd>
-                </div>
-                <div class="total">
-                  <dt>Total due on Venmo</dt>
-                  <dd data-total>—</dd>
-                </div>
-              </dl>
+            <div class="avail-rate" aria-label="Nightly rate">
+              <span class="avail-rate__price" data-rate>$185</span>
+              <span class="avail-rate__unit">/ night</span>
             </div>
           </div>
 
-          <div class="book__payment">
-            <div class="pay" data-pay>
-              <h3 class="pay__heading">Pay with Venmo</h3>
-              <ol class="steps">
-                <li>Scan the QR code or open Venmo for <strong>@mattbowers</strong> below.</li>
-                <li>Send the stay total with your dates in the note.</li>
-                <li>Come back here and tap confirm so we know to hold your dates.</li>
-              </ol>
+          <div class="cal-controls">
+            <button
+              type="button"
+              class="cal-nav-btn"
+              data-calendar-prev
+              aria-label="Previous month"
+              disabled
+            >
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.5 15 7.5 10l5-5" />
+              </svg>
+            </button>
+            <p class="cal-range" data-calendar-range aria-live="polite"></p>
+            <button
+              type="button"
+              class="cal-nav-btn"
+              data-calendar-next
+              aria-label="Next month"
+            >
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m7.5 15 5-5-5-5" />
+              </svg>
+            </button>
+          </div>
 
-              <div class="venmo-card">
+          <div class="cal-months" data-calendar-months></div>
+
+          <div class="cal-footer">
+            <ul class="cal-legend" aria-label="Calendar key">
+              <li>
+                <span class="cal-swatch cal-swatch--available" aria-hidden="true"></span>
+                Available
+              </li>
+              <li>
+                <span class="cal-swatch cal-swatch--booked" aria-hidden="true"></span>
+                Booked
+              </li>
+              <li>
+                <span class="cal-swatch cal-swatch--today" aria-hidden="true"></span>
+                Today
+              </li>
+            </ul>
+            <p class="cal-footnote">Checkout days are open for new arrivals.</p>
+          </div>
+        </div>
+
+        <div class="book-lower">
+          <div class="book-howto" id="contact">
+            <h3 class="pay__heading">How to book your stay</h3>
+            <ol class="steps">
+              <li>Check open nights on the calendar above.</li>
+              <li>
+                Call or text Matt at <a href={phoneTel}>{phoneDisplay}</a> to confirm your
+                dates and arrival timing.
+              </li>
+              <li>
+                Pay simply with Venmo (<strong>@mattbowers</strong>) — or book directly on
+                <a href={airbnbUrl} target="_blank" rel="noopener noreferrer">Airbnb</a>.
+              </li>
+            </ol>
+
+            <div class="book-howto__contact">
+              <div class="book-howto__phone">
+                <div class="contact-strip__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-strip__title">Questions? Call or text Matt at {phoneDisplay}.</p>
+                  <p class="contact-strip__sub">Happy to help with dates, early check-in, or anything about the loft.</p>
+                </div>
+              </div>
+              <div class="contact-strip__actions">
+                <a class="btn btn--primary" href={phoneTel}>Call {phoneDisplay}</a>
+                <a class="btn btn--secondary" href={phoneSms}>Text Matt</a>
                 <a
-                  class="venmo-card__qr-wrap"
+                  class="hero__airbnb"
+                  href={airbnbUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Or book on Airbnb <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-venmo">
+            <h3 class="pay__heading">Pay with Venmo</h3>
+            <div class="venmo-card">
+              <a
+                class="venmo-card__qr-wrap"
+                href={venmoExactUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="venmo-card__qr"
+                  src="/images/venmo-qr.png"
+                  alt="Venmo QR code for Matthew Bowers (@mattbowers)"
+                  width="420"
+                  height="490"
+                />
+              </a>
+              <div class="venmo-card__details">
+                <p class="venmo-card__name">Matthew Bowers</p>
+                <p class="venmo-card__handle">@mattbowers</p>
+                <a
+                  class="btn btn--primary venmo-card__btn"
                   href={venmoExactUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img
-                    class="venmo-card__qr"
-                    src="/images/venmo-qr.png"
-                    alt="Venmo QR code for Matthew Bowers (@mattbowers)"
-                    width="420"
-                    height="490"
-                  />
+                  Pay with Venmo — @mattbowers
                 </a>
-                <div class="venmo-card__details">
-                  <p class="venmo-card__name">Matthew Bowers</p>
-                  <p class="venmo-card__handle">@mattbowers</p>
-                  <a
-                    class="btn btn--primary venmo-card__btn"
-                    href={venmoExactUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Pay with Venmo — @mattbowers
-                  </a>
-                  <a
-                    class="venmo-card__prefill"
-                    data-venmo-link
-                    href={venmoExactUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    hidden
-                  >
-                    Open with stay total pre-filled <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-
-              <p class="pay__note">
-                A friendly heads-up: this opens Venmo directly (@mattbowers). We don’t
-                process credit cards on this site.
-              </p>
-
-              <button
-                type="button"
-                class="btn btn--confirm confirm"
-                data-confirm
-                disabled
-              >
-                I’ve paid / request to book
-              </button>
-
-              <div class="confirm-done" data-confirm-done role="status" aria-live="polite">
-                <strong>Request received.</strong>
-                <p data-confirm-summary></p>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div class="contact-strip" id="contact" aria-label="Contact Matt">
-          <div class="contact-strip__text">
-            <div class="contact-strip__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-            </div>
-            <div>
-              <p class="contact-strip__title">Questions? Call or text Matt at {phoneDisplay}.</p>
-              <p class="contact-strip__sub">Happy to help with dates, arrival timing, or anything about the loft.</p>
-            </div>
-          </div>
-          <div class="contact-strip__actions">
-            <a class="btn btn--secondary" href={phoneTel}>Call {phoneDisplay}</a>
-            <a class="btn btn--secondary" href={phoneSms}>Text Matt</a>
+            <p class="pay__note">
+              A friendly heads-up: this opens Venmo directly (@mattbowers). We don’t
+              process credit cards on this site.
+            </p>
           </div>
         </div>
       </div>
@@ -535,11 +545,11 @@ const essentials = [
 </Layout>
 
 <script>
-  import { initBooking } from "../scripts/booking";
+  import { initAvailabilityCalendar } from "../scripts/calendar";
   import { initLocationMap } from "../scripts/map";
 
-  const root = document.querySelector<HTMLElement>("[data-booking]");
-  if (root) initBooking(root);
+  const availRoot = document.querySelector<HTMLElement>("[data-availability]");
+  if (availRoot) initAvailabilityCalendar(availRoot);
 
   const mapEl = document.querySelector<HTMLElement>("[data-location-map]");
   if (mapEl) initLocationMap(mapEl);
