@@ -428,15 +428,20 @@ const essentials = [
               </ol>
 
               <div class="venmo-card">
-                <div class="venmo-card__qr-wrap">
+                <a
+                  class="venmo-card__qr-wrap"
+                  href={venmoExactUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <img
                     class="venmo-card__qr"
-                    src="/venmo-qr.svg"
+                    src="/images/venmo-qr.png"
                     alt="Venmo QR code for Matthew Bowers (@mattbowers)"
-                    width="200"
-                    height="200"
+                    width="420"
+                    height="490"
                   />
-                </div>
+                </a>
                 <div class="venmo-card__details">
                   <p class="venmo-card__name">Matthew Bowers</p>
                   <p class="venmo-card__handle">@mattbowers</p>

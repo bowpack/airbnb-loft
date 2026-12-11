@@ -1189,17 +1189,25 @@ a:hover {
 }
 
 .venmo-card__qr-wrap {
+  display: block;
   flex-shrink: 0;
   background: #ffffff;
   border: 1px solid var(--oat);
-  border-radius: var(--radius-sm);
-  padding: 0.35rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
   box-shadow: 0 4px 12px rgba(31, 38, 42, 0.06);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.venmo-card__qr-wrap:hover {
+  transform: translateY(-1px);
+  border-color: var(--fjord);
 }
 
 .venmo-card__qr {
-  width: 184px;
-  height: 184px;
+  width: 210px;
+  height: auto;
+  aspect-ratio: 420 / 490;
   display: block;
 }
 
